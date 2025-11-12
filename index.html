@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Serrana - Modelo PWA (mock)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="app">
+    <div class="frame" id="app">
+      <h1>La Serrana</h1>
+
+      <!-- HOME -->
+      <div id="homeView">
+        <div class="center">
+          <div class="top-buttons">
+            <button class="btn" id="btnProduccion">PRODUCCIÓN</button>
+            <button class="btn" id="btnPedidos">PEDIDOS</button>
+            <button class="btn" id="btnPrecios">CALCULAR PRECIO</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCCIÓN FORM -->
+      <div id="produccionForm" class="hidden">
+        <h2>Producción</h2>
+        <div class="stack">
+          <label>Etiqueta</label>
+          <select id="prodEtiqueta">
+            <option>Materia Prima</option>
+            <option>Accesorios</option>
+            <option>Herramientas</option>
+          </select>
+
+          <label>Nombre</label>
+          <input id="prodNombre" type="text" />
+
+          <label>Precio</label>
+          <input id="prodPrecio" type="number" min="0" step="0.01" />
+
+          <label>Color</label>
+          <input id="prodColor" type="text" />
+
+          <div class="btn-row spaced">
+            <button class="btn" id="guardarProduccionBtn">GUARDAR</button>
+            <button class="btn secondary" id="volverHomeFromProd">VOLVER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCCIÓN 2 -->
+      <div id="produccionList" class="hidden">
+        <h2>Producción</h2>
+        <div id="produccionGroups"></div>
+        <div class="spaced">
+          <button class="btn secondary" id="prodAddOtro">AGREGAR OTRO</button>
+          <button class="btn secondary" id="prodVolverHome">VOLVER AL INICIO</button>
+        </div>
+      </div>
+
+      <!-- PEDIDOS FORM -->
+      <div id="pedidosForm" class="hidden">
+        <h2>Pedidos</h2>
+        <div class="stack">
+          <label>Fecha Pedido</label>
+          <input id="pedFecha" type="date" />
+
+          <label>Cliente</label>
+          <input id="pedCliente" type="text" />
+
+          <label>Producto</label>
+          <input id="pedProducto" type="text" />
+
+          <label>Cantidad</label>
+          <input id="pedCantidad" type="number" min="0" />
+
+          <label>Fecha Entrega</label>
+          <input id="pedFechaEntrega" type="date" />
+
+          <label>Seña Abonada</label>
+          <input id="pedSena" type="text" />
+
+          <label>Medidas</label>
+          <input id="pedMedidas" type="text" />
+
+          <label>Estado pedido</label>
+          <select id="pedEstado">
+            <option>Pendiente</option>
+            <option>En proceso</option>
+            <option>Finalizado</option>
+          </select>
+
+          <label>Nota</label>
+          <textarea id="pedNota"></textarea>
+
+          <div class="btn-row spaced">
+            <button class="btn" id="guardarPedidoBtn">GUARDAR</button>
+            <button class="btn secondary" id="volverHomeFromPed">VOLVER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEDIDOS LIST -->
+      <div id="pedidosList" class="hidden">
+        <h2>Pedidos</h2>
+        <div id="pedidosContainer"></div>
+
+        <div class="spaced">
+          <button class="btn secondary" id="pedAddOtro">AGREGAR OTRO</button>
+          <button class="btn secondary" id="pedVolverHome">VOLVER AL INICIO</button>
+        </div>
+      </div>
+
+      <!-- PRECIOS -->
+      <div id="preciosView" class="hidden">
+        <h2>Cálculo de Precios</h2>
+        <div class="stack">
+          <label>Costo materia prima</label>
+          <input id="precioMateria" type="number" min="0" step="0.01" />
+
+          <label>Costo mano de obra</label>
+          <input id="precioMano" type="number" min="0" step="0.01" />
+
+          <label>Costo accesorios / otros</label>
+          <input id="precioAcc" type="number" min="0" step="0.01" />
+
+          <label>Porcentaje de ganancia (%)</label>
+          <input id="precioGan" type="number" min="0" step="0.1" />
+
+          <div class="btn-row spaced">
+            <button class="btn" id="calcularPrecioBtn">CALCULAR PRECIO</button>
+            <button class="btn secondary" id="volverHomeFromPrecios">VOLVER</button>
+          </div>
+
+          <div id="precioResultadoArea"></div>
+
+          <h3 class="center-text spaced">Historial de cálculos</h3>
+          <div id="historialPrecios"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
